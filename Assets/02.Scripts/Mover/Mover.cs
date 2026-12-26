@@ -7,7 +7,7 @@ public class Mover : MonoBehaviour
 
     [Header("속도")]
     [SerializeField] float _moveSpeed;
-    [SerializeField, Min(1f)] private float _turnSpeed = 720f;
+    [SerializeField, Min(1f)] private float _turnSpeed;
 
     public float CurrentMoveSpeed => _rigid.linearVelocity.magnitude;
 

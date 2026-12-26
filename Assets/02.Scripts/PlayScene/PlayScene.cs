@@ -21,8 +21,7 @@ public class PlayScene : MonoBehaviour
         if (mainCamera == null || _hero == null)
             return;
 
-        if (!mainCamera.TryGetComponent(out _cameraFollow))
-            _cameraFollow = mainCamera.gameObject.AddComponent<CameraFollowController>();
+        mainCamera.TryGetComponent(out _cameraFollow);
 
         if (_hero.TryGetComponent(out Rigidbody heroBody) &&
             heroBody.interpolation == RigidbodyInterpolation.None)
@@ -30,7 +29,8 @@ public class PlayScene : MonoBehaviour
             heroBody.interpolation = RigidbodyInterpolation.Interpolate;
         }
 
-        _cameraFollow.SetTarget(_hero.transform);
+        if (_cameraFollow != null)
+            _cameraFollow.SetTarget(_hero.transform);
     }
 
     private void HandleMove(Vector2 input)

@@ -4,14 +4,12 @@ using UnityEngine.InputSystem;
 
 public class InputHandler : MonoBehaviour
 {
-    private const float DefaultMouseSensitivity = 0.15f;
-
     [Header("컴포넌트")]
     [SerializeField] InputActionReference _moveInputAction;
     [SerializeField] InputActionReference _jumpInputAction;
 
     [Header("마우스 회전")]
-    [SerializeField, Min(0.01f)] private float _mouseSensitivity = DefaultMouseSensitivity;
+    [SerializeField, Min(0.01f)] private float _mouseSensitivity;
 
     public event Action<Vector2> OnMoved;
     public event Action<Vector2> OnLooked;
@@ -55,8 +53,7 @@ public class InputHandler : MonoBehaviour
             return;
         }
 
-        float sensitivity = _mouseSensitivity > 0f ? _mouseSensitivity : DefaultMouseSensitivity;
-        Vector2 lookDelta = mouse.delta.ReadValue() * sensitivity;
+        Vector2 lookDelta = mouse.delta.ReadValue() * _mouseSensitivity;
         if (lookDelta.sqrMagnitude > 0f)
             OnLooked?.Invoke(lookDelta);
     }
