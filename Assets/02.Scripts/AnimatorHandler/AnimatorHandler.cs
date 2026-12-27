@@ -9,8 +9,8 @@ public class AnimatorHandler : MonoBehaviour
     [Header("컴포넌트")]
     [SerializeField] Animator _animator;
 
-    private SurvivorState? _currentState;
-    private int _stateLayer = -1;
+    SurvivorState? _currentState;
+    int _stateLayer = -1;
 
     public void SetSurvivorState(SurvivorState state)
     {

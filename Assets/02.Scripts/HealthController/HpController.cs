@@ -4,27 +4,51 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class HpController : MonoBehaviour
 {
-    [SerializeField, Min(1)] private int _maxHp;
+    [SerializeField] SurvivorData _survivorData;
+    [SerializeField] CharacterTypes.ObjectType _type;
 
-    private int? _currentHp;
+    float _currentHp;
+    bool _hasCurrentHp;
+    bool _isPlayer;
 
-    public int MaxHp => Mathf.Max(1, _maxHp);
-    public int CurrentHp => _currentHp ?? MaxHp;
+    public float MaxHp => _survivorData != null ? _survivorData.HpValue : 0f;
+    public float CurrentHp => _hasCurrentHp ? _currentHp : MaxHp;
 
-    public event Action<int> HealthChanged;
+    public event Action<float> HealthChanged;
+    public event Action OnHit;
+    public event Action OnDied;
 
-    public void ApplyDamage(int amount)
+    public void ApplyDamage(float amount)
     {
-        if (amount <= 0 || CurrentHp == 0)
-            return;
+        if(_type == CharacterTypes.ObjectType.CanHit)
+        {
+            if (amount <= 0f || CurrentHp == 0f)
+                return;
 
-        _currentHp = Mathf.Max(0, CurrentHp - amount);
-        HealthChanged?.Invoke(CurrentHp);
+            _currentHp = Mathf.Max(0f, CurrentHp - amount);
+            _hasCurrentHp = true;
+            HealthChanged?.Invoke(CurrentHp);
+            if (_currentHp <= 0)
+            {
+                OnDied?.Invoke();
+            }
+        }
+        else
+        {
+            OnHit?.Invoke();
+        }
     }
 
     public void ResetHealth()
     {
         _currentHp = MaxHp;
+        _hasCurrentHp = true;
         HealthChanged?.Invoke(CurrentHp);
+    }
+
+    [ContextMenu("테스트 데미지")]
+    void Get10Damage()
+    {
+        ApplyDamage(10f);
     }
 }

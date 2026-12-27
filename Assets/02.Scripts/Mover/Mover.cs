@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Mover : MonoBehaviour
@@ -5,15 +6,24 @@ public class Mover : MonoBehaviour
     [Header("컴포넌트")]
     [SerializeField] Rigidbody _rigid;
 
-    [Header("속도")]
+    [Header("이동")]
     [SerializeField] float _moveSpeed;
-    [SerializeField, Min(1f)] private float _turnSpeed;
+    [SerializeField] float _turnSpeed;
 
     public float CurrentMoveSpeed => _rigid.linearVelocity.magnitude;
 
     public Vector3 Velocity => _rigid.linearVelocity;
 
-    public void Move(Vector3 worldDirection, float? speedOverride = null)
+    public void SetMoveSpeed(float speed)
+    {
+        _moveSpeed = speed;
+    }
+
+    public event Action<Vector3> Moved;
+
+    public void Move(Vector3 worldDirection) => Move(worldDirection, null);
+
+    public void Move(Vector3 worldDirection, float? speedOverride)
     {
         worldDirection.y = 0f;
         Vector3 direction = Vector3.ClampMagnitude(worldDirection, 1f);
@@ -27,5 +37,6 @@ public class Mover : MonoBehaviour
         Vector3 velocity = direction * (speedOverride ?? _moveSpeed);
         velocity.y = _rigid.linearVelocity.y;
         _rigid.linearVelocity = velocity;
+        Moved?.Invoke(velocity);
     }
 }

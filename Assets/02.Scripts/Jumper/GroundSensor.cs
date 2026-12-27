@@ -11,7 +11,7 @@ public class GroundSensor : MonoBehaviour
 
     public bool IsGrounded => _isGrounded;
 
-    private void FixedUpdate()
+    void FixedUpdate()
     {
         _isGrounded = Physics.CheckSphere(_groundCheck.position, _groundCheckRadius, _groundLayer);
     }

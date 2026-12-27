@@ -1,19 +1,34 @@
+using System;
 using UnityEngine;
 
 public class CameraFollowController : MonoBehaviour
 {
-    [SerializeField, Min(0.1f)] private float _distance;
-    [SerializeField] private float _heightAboveFocus;
-    [SerializeField] private float _focusHeight;
-    [SerializeField] private float _minPitch;
-    [SerializeField] private float _maxPitch;
+    [SerializeField] float _distance;
+    [SerializeField] float _heightAboveFocus;
+    [SerializeField] float _focusHeight;
+    [SerializeField] float _minPitch;
+    [SerializeField] float _maxPitch;
 
-    private Transform _target;
-    private float _yaw;
-    private float _pitch;
-    private float _orbitDistance;
+    [SerializeField] Transform _target;
+    float _yaw;
+    float _pitch;
+    float _orbitDistance;
 
     public Quaternion HorizontalRotation => Quaternion.Euler(0f, _yaw, 0f);
+
+    public event Action<Vector3> MoveDirectionChanged;
+
+    void Awake()
+    {
+        if (_target != null)
+            SetTarget(_target);
+    }
+
+    public void HandleMoveInput(Vector2 input)
+    {
+        Vector3 direction = HorizontalRotation * new Vector3(input.x, 0f, input.y);
+        MoveDirectionChanged?.Invoke(direction);
+    }
 
     public void SetTarget(Transform target)
     {
@@ -29,7 +44,7 @@ public class CameraFollowController : MonoBehaviour
         _pitch = Mathf.Clamp(_pitch - lookDelta.y, _minPitch, _maxPitch);
     }
 
-    private void LateUpdate()
+    void LateUpdate()
     {
         if (_target == null)
             return;

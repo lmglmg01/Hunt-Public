@@ -9,24 +9,24 @@ public class InputHandler : MonoBehaviour
     [SerializeField] InputActionReference _jumpInputAction;
 
     [Header("마우스 회전")]
-    [SerializeField, Min(0.01f)] private float _mouseSensitivity;
+    [SerializeField] float _mouseSensitivity;
 
     public event Action<Vector2> OnMoved;
     public event Action<Vector2> OnLooked;
     public event Action OnJumped;
 
-    private void OnEnable()
+    void OnEnable()
     {
         _jumpInputAction.action.performed += JumpInput;
     }
 
-    private void Start()
+    void Start()
     {
         if (Mouse.current != null)
             Cursor.lockState = CursorLockMode.Locked;
     }
 
-    private void OnDisable()
+    void OnDisable()
     {
         _jumpInputAction.action.performed -= JumpInput;
 
@@ -34,7 +34,7 @@ public class InputHandler : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
     }
 
-    private void Update()
+    void Update()
     {
         Mouse mouse = Mouse.current;
         if (mouse == null)
@@ -58,7 +58,7 @@ public class InputHandler : MonoBehaviour
             OnLooked?.Invoke(lookDelta);
     }
 
-    private void FixedUpdate()
+    void FixedUpdate()
     {
         OnMoved?.Invoke(_moveInputAction.action.ReadValue<Vector2>());
     }

@@ -1,9 +1,16 @@
 public static class CharacterTypes
 {
+    public enum ObjectType
+    {
+        CanHit,
+        NotHit
+    }
+
+
     public enum PlayerType
     {
         Survivor,
-        Pursuer
+        Pursuer,
     }
 
     public enum PursuerType
